@@ -1,0 +1,39 @@
+<!doctype html>
+<meta charset="UTF-8">
+<title>Engineering Notes</title>
+<style>
+  body { margin: 50px auto; width: min(660px, 85%); color: #203341; font: 17px/1.85 system-ui }
+  h1 { font-size: 32px; line-height: 1.45 }
+  h2 { font-size: 23px }
+  pre { padding: 20px; border-radius: 12px; color: #e7f7f3; background: #1a3238; line-height: 1.65 }
+  code { font-size: 15px }
+  .tag { color: #267365; font: bold 13px monospace; letter-spacing: 1.6px }
+</style>
+<nav hidden>FILTER_NAV</nav>
+<article>
+  <h1 style="display:none">FILTER_TITLE</h1>
+  <span class="tag">SYSTEM DESIGN &nbsp; / &nbsp; 07</span>
+  <h1>高并发下，如何避免缓存击穿？</h1>
+  <p>热点数据过期时，<span id="first">大量请求会同时穿透缓存，直接访问数据库。</span>即使每次查询只花几毫秒，也可能耗尽连接池。</p>
+  <h2>合并并发请求</h2>
+  <p>一种常见的做法是 <code>singleflight</code>。<span id="second">对于<b>同一个键</b>，只允许一个请求执行加载操作。</span>其他请求等待同一份结果。</p>
+  <pre><code class="language-go">value, err, _ := group.Do(key, func() (any, error) {
+    <span id="third">return loadFromDB(key)</span>
+})</code></pre>
+  <p>合并请求只在共享同一个 Group 的调用方之间生效。多实例部署时，每个实例仍可能发起一次查询。</p>
+  <h2>还要考虑哪些边界？</h2>
+  <ul><li>超时与重试</li><li>空值的缓存时间</li></ul>
+  <table><tr><th>策略</th><th>粒度</th></tr><tr><td>互斥锁</td><td>按键</td></tr></table>
+  <pre><code>example = "```"
+
+
+last_line()</code></pre>
+  <p>情况甲：<span>等待结果</span></p><p>情况乙：<span id="repeat">等待结果</span></p>
+  <div style="display:none">FILTER_HIDDEN</div>
+  <div contenteditable>FILTER_EDITABLE</div>
+  <input value="FILTER_INPUT">
+  <div class="comments">FILTER_COMMENT</div>
+  <a href="?secret=FILTER_HREF">参考资料</a>
+  <details><summary>更多</summary>FILTER_COLLAPSED</details>
+  <aside>FILTER_ASIDE</aside>
+</article>

@@ -1,0 +1,13 @@
+.DS_Store
+*.zip
+*.pem
+*.crx
+*.log
+.env*
+node_modules/
+.venv/
+__pycache__/
+dist/
+.profile/
+exports/
+InkTrail-*.md

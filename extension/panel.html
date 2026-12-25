@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>InkTrail · 页边批注</title>
+<link rel="stylesheet" href="panel.css">
+<body>
+<header>
+  <img src="icons/logo.svg" width="29" alt="">
+  <strong>InkTrail</strong>
+  <span class="grow"></span>
+  <span class="local"><i data-icon="lock"></i>仅存本机</span>
+  <button id="library" class="icon" title="批注库" aria-label="批注库"><i data-icon="books"></i></button>
+</header>
+<main id="home">
+  <div id="offline" hidden>
+    <i data-icon="pin"></i>
+    <h2>在网页上开启批注</h2>
+    <p id="reason"></p>
+    <button id="retry" class="outline">重新连接</button>
+  </div>
+  <div id="page" hidden>
+    <div id="host"><i data-icon="globe"></i><span></span></div>
+    <h1 id="title"></h1>
+    <form id="editor" hidden>
+      <div class="row">
+        <b id="mode"></b><span class="grow"></span>
+        <button class="icon small" type="button" id="cancel" title="取消" aria-label="取消"><i data-icon="close"></i></button>
+      </div>
+      <blockquote id="excerpt" dir="auto"></blockquote>
+      <textarea id="body" spellcheck="false" rows="3" aria-label="批注内容" placeholder="写下想法或留给 AI 的问题…" maxlength="20000"></textarea>
+      <div class="row">
+        <div id="palette" role="group" aria-label="高亮颜色">
+          <button type="button" data-color="sun" aria-label="杏黄" title="杏黄"></button>
+          <button type="button" data-color="leaf" aria-label="薄荷绿" title="薄荷绿"></button>
+          <button type="button" data-color="iris" aria-label="丁香紫" title="丁香紫"></button>
+        </div>
+        <span class="grow"></span>
+        <button id="save" class="solid" title="Ctrl / ⌘ + Enter">保存批注</button>
+      </div>
+    </form>
+    <div class="row section"><h2>本页批注</h2><span id="count">0</span><span class="grow"></span><span id="hint">选中文字即可添加</span></div>
+    <div id="empty">
+      <svg width="146" height="115" viewBox="0 0 146 115" fill="none" aria-hidden="true">
+        <ellipse cx="71" cy="98" rx="52" ry="6" fill="#e7e9df"/>
+        <g stroke="#25594f" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M24 24L82 14L96 88L37 98Z" fill="#bee6d7"/>
+          <g transform="rotate(6 71 56)">
+            <rect x="42" y="16" width="62" height="80" rx="5" fill="#fffef9"/>
+            <path d="M54 33H78M54 43H92M54 64H76M54 74H87" stroke="#89a49d"/>
+            <path d="M52 54H89" stroke="#ffda7f" stroke-width="9"/>
+            <path d="M54 54H87"/>
+          </g>
+          <path d="M79 78L83 64L116 26Q119 23 122 26L126 30Q128 32 125 35L92 73Z" fill="#f8ca63"/>
+          <path d="M79 78L83 64L92 73Z" fill="#fffef9"/>
+          <path d="M111 32L120 41M83 73L85 75M16 56H26M21 51V61M113 11V19M109 15H117"/>
+        </g>
+      </svg>
+      <h2>划下第一段文字</h2>
+      <p>在网页上选中一句话或几行代码，<br>就能在这里高亮、写批注。</p>
+    </div>
+    <div id="cards"></div>
+  </div>
+</main>
+<footer id="actions" hidden>
+  <button id="export" class="solid wide"><i data-icon="export"></i>导出 Markdown</button>
+</footer>
+<main id="shelf" hidden>
+  <button class="back"><i data-icon="back"></i>返回本页</button>
+  <h1>批注库</h1>
+  <input type="search" spellcheck="false" id="search" placeholder="搜索文章、选文或批注" aria-label="搜索批注库">
+  <div id="records"></div>
+</main>
+<main id="preview" hidden>
+  <button class="back"><i data-icon="back"></i>返回</button>
+  <h1>导出 Markdown</h1>
+  <div class="options">
+    <label><input type="checkbox" id="full" checked>文章正文</label>
+    <label><input type="checkbox" id="prompt" checked>AI 讨论提示</label>
+    <label><input type="checkbox" id="source">来源网址</label>
+  </div>
+  <p id="notice">分享前请检查正文和批注，也可以直接修改下方内容。</p>
+  <textarea id="output" aria-label="Markdown 预览" spellcheck="false"></textarea>
+  <small id="length"></small>
+</main>
+<footer id="transfer" hidden>
+  <button id="copy" class="outline"><i data-icon="copy"></i>复制</button>
+  <button id="download" class="solid"><i data-icon="download"></i>保存 .md 文件</button>
+</footer>
+<dialog id="confirmBox">
+  <h2 id="question"></h2>
+  <form method="dialog" class="row"><span class="grow"></span><button class="outline" value="cancel" autofocus>取消</button><button value="ok" id="accept" class="solid"></button></form>
+</dialog>
+<div role="status" id="toast" hidden></div>
+<script type="module" src="panel.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "InkTrail · 页边批注",
+  "description": "在网页上划线、写下问题，将技术文章与批注导出为 Markdown。数据只保存在本机。",
+  "version": "1.0.1",
+  "minimum_chrome_version": "116",
+  "permissions": ["sidePanel", "activeTab", "scripting", "storage"],
+  "background": { "service_worker": "worker.js" },
+  "action": { "default_title": "打开 InkTrail 批注" },
+  "side_panel": { "default_path": "panel.html" },
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+  }
+}
