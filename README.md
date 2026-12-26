@@ -4,6 +4,8 @@
 
 **Chrome 116+ · Manifest V3 · 本机存储 · MITNC-1.1 · 零运行时依赖**
 
+[**下载 Chrome 插件 v1.0.1**](https://raw.githubusercontent.com/nanxue2023/inktrail-notes/e15c859eb73ecc64c67e607f5fbcd6814518adda/v1.0.1/InkTrail-1.0.1-Chrome.zip) · [发布说明与校验值](https://github.com/nanxue2023/inktrail-notes/releases/latest) · [隐私说明](PRIVACY.md)
+
 <p>
   <img src="docs/editor.png" width="31%" alt="给 Go 代码添加批注">
   <img src="docs/notes.png" width="31%" alt="三种颜色的批注卡片">
